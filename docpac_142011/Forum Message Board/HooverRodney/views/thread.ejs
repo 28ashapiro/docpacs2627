@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+    <h1>Thread</h1>
+    <article>
+        <header>
+            <span class="author"><a href="/users/<%= thread.user_id %>">
+                    <%= thread.username %>
+                </a></span>
+            <p>Posted: <time datetime="<%= thread.created_at %>">
+                    <%= thread.created_at %>
+                </time></p>
+        </header>
+
+        <div class="thread-body">
+            <p>
+                <%= thread.body %>
+            </p>
+        </div>
+    </article>
+    <section id="replies">
+        <h2>Replies</h2>
+        <% if (replies.length == 0) { %>
+            <p>No replies yet.</p>
+        <% } else { %>
+            <% replies.forEach(function(reply) { %>
+                <article class="reply">
+                    <header>
+                        <span class="author"><a href="/users/<%= reply.user_id %>">
+                            <%= reply.username %>
+                        </a></span>
+                    <p>Posted: <time datetime="<%= reply.created_at %>">
+                            <%= reply.created_at %>
+                        </time></p>
+                    </header>
+
+                    <p><%= reply.body %></p>
+                </article>
+            <% }) %>
+        <% } %>
+    </section>
+    <% if(currentUser) { %>
+        <form id="createReply" action="/threads/<%= thread.id %>/replies" method="post">
+            <h3>Reply</h3>
+            <hr>
+            <label for="reply">Reply Body</label>
+            <textarea name="reply" id="reply" placeholder="Enter your reply here..." rows="8" cols="64" maxlength="1024" required></textarea>
+            <button type="submit">Submit</button>
+            <button type="reset">Reset Form</button>
+        </form>
+    <% } %>
+        <%- include('partials/footer') %>

@@ -1,0 +1,7 @@
+<%- include('partials/header') %>
+<h1>Forum Board</h1>
+<% threads.forEach(function(thread) { %>
+    <h2><a href="/threads/<%= thread.id %>"><%= thread.title %></a></h2>
+    <p>Created by <a href="/users/<%= thread.user_id %>"><%= thread.username %></a> at Posted: <%= thread.created_at %></p>
+<% }) %>
+<%- include('partials/footer') %>

@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+    <h1>
+        <%= user.username %>'s Profile
+    </h1>
+    <p>Member since: <%= user.created_at %>
+    </p>
+    <% if (posts.length===0) { %>
+        <p>No posts message</p>
+        <% } else { %>
+            <% posts.forEach(post=> { %>
+                <% if (post.type==='thread' ) { %>
+                    <article class="thread">
+                        <header>
+                            <h1>Thread</h1>
+                            <span class="author"><a href="/users/<%= post.user_id %>">
+                                    <%= post.username %>
+                                </a></span>
+                            <h2>
+                                <a href="/threads/<%= post.id%>">
+                                    <%= post.title %>
+                                </a>
+                            </h2>
+                            <p>Posted: <time datetime="<%= post.created_at %>">
+                                    <%= post.created_at %>
+                                </time></p>
+                        </header>
+                    </article>
+                    <% } else { %>
+                        <article class="reply">
+                            <header>
+                            <h1>Reply</h1>
+                                <h2>
+                                    <a href="/threads/<%= post.thread_id %>"><%= post.thread_title %></a>
+                                </h2>
+                                <p>Posted: <time datetime="<%= post.created_at %>">
+                                        <%= post.created_at %>
+                                    </time></p>
+                            </header>
+
+                            <p>
+                                <%= post.body %>
+                            </p>
+                        </article>
+                        <% } %>
+                            <% }); %>
+                                <% } %>
+                                    <%- include('partials/footer') %>

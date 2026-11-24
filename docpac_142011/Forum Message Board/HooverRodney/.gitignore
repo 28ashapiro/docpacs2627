@@ -1,0 +1,5 @@
+.env
+
+data/forum.db
+
+node_modules/

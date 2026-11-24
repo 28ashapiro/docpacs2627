@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<form id="createThread" action="/threads" method="post">
+    <label for="threadTitle">Thread Title</label>
+    <input type="text" name="threadTitle" id="threadTitle" placeholder="Enter the thread title here..." maxlength="64" required>
+
+    <label for="threadBody">Thread Body</label>
+    <textarea name="threadBody" id="threadBody" placeholder="Enter the thread body here..." rows="16" cols="64" maxlength="1024" required></textarea>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset Form</button>
+</form>
+<%- include('partials/footer') %>
