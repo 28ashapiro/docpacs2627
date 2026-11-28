@@ -15,3 +15,16 @@
     <h1>
         <%= message %>
     </h1>
+
+    <p>Homepage <a href="/">Link</a></p>
+
+    <% if (isLoggedIn) { %>
+        <p>Welcome, <%= username %>!</p>
+        <p>Here You'll Be Taken The <a href="/profile">Profile Page!</a></p>
+        <form method="POST" action="/logout">
+            <p>If That's All For Today!<button type="submit">Sign Out!</button></p>
+        </form>
+        <% } else { %>
+            <p>New User! Make An Account <a href="/register" action="/logout">Here!</a></p>
+            <p>Have An Account Already No Worries!<a href="/login">Sign In!</a></p>
+            <% } %>

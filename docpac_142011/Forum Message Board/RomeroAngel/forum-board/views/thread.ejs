@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+    <h1>
+        <%= thread.title %>
+    </h1>
+
+    <p>This was posted by!:
+        <%= thread.username %>
+    </p>
+
+    <p>Creation Date!:
+        <%= thread.created_at %>
+    </p>
+
+    <div>
+        <%= thread.body %>
+    </div>
+
+    <h2>Why Not Send A Reply?</h2>
+    <% if (isLoggedIn) { %>
+        <form method="POST" action="/threads/<%= thread.thread_id %>/replies">
+            <textarea name="body" required></textarea>
+            <button type="submit">Submit That Reply!</button>
+        </form>
+        <% } else { %>
+            <p>Hey You! You Must <a href="/login">Login</a> To Reply!</p>
+            <% } %>
+
+
+                <h2>Replies</h2>
+                <% if (replies.length> 0) { %>
+                    <% replies.forEach(reply=> { %>
+                        <p>Replies!: <%= reply.body %>
+                                <%= reply.created_at %>
+                                    <a href="/users/<%= reply.user_id %>">
+                                        <%= reply.username %>
+                                    </a>
+
+
+                        </p>
+                        <% }) %>
+                            <% } else { %>
+                                <p>There Are No Replies! How About Replying On Other Threads!</p>
+                                <% } %>
+
+
+                                    <%- include('partials/footer') %>

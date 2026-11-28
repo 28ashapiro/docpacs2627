@@ -1,0 +1,160 @@
+Test 1 
+Feature: Registration 
+Action: User fills in the field and makes an account
+Expected: An Account is made
+Actual: yeeha and account was made
+Result: PASSED!
+
+Test 2
+Feature: Duplicated Registration  
+Action: User Put's An Existing Username but different password
+Expected: that won't work because the user already exist
+Actual: The error tells the username is in use
+Result: PASSED!
+
+Test 3
+Feature: Correct Login
+Action: user logins in correctly
+Expected: They go their account
+Actual: They go to their account
+Result: PASSED!
+
+Test 4
+Feature: Wrong Login 
+Action: Wrong credentials are used 
+Expected: they shall not pass
+Actual: They get an error saying one of two things are wrong
+Result: PASSED!
+
+Test 5
+Feature: Log out
+Action: Use presses log out button
+Expected: the session  is terminated 
+Actual: They are logged out and need to login again to see their stuff
+Result: PASSED!
+
+Test 6
+Feature: Protected new-thread route
+Action: Only users can access a new thread
+Expected: User only content is new threads
+Actual: Yeah only users can make new thread's
+Result: PASSED!
+
+Test 7
+Feature: Protected reply route
+Action: Only Users can reply
+Expected: Only users can do it
+Actual: User can reply logged out user can't
+Result: PASSED!
+
+Test 8
+Feature: Valid thread creation
+Action: All fields must be filled to make a thread
+Expected: A user fills these fields and makes a thread
+Actual: A thread is made when all fields are filled.
+Result: PASSED!
+
+Test 9
+Feature: Blank Thread Title
+Action: Only the body is filled not the title
+Expected: This shouldn't pass as the title is blank
+Actual: The user is told to put a title
+Result: PASSED!
+
+Test 10
+Feature: Blank thread body
+Action: only the title is filled
+Expected: They are told to write in the body 
+Actual: An error tells them to write in the body
+Result: PASSED!
+
+Test 11
+Feature: Valid Reply
+Action: A correct reply is written
+Expected: The reply is submitted
+Actual: The valid reply passes
+Result: PASSED!
+
+Test 12
+Feature: Blank Reply
+Action: Nothing is written in the reply and wants to be submitted
+Expected: It should not pass as it's blank
+Actual: The user gets told to write in the reply space
+Result: PASSED!
+
+Test 13
+Feature: Home page Thread Order
+Action: Looking at the homepage
+Expected: all threads should be in order
+Actual: all oldest thread are first and the newest last
+Result: PASSED!
+
+Test 14
+Feature: Thread Detail Page
+Action: The threads should be shown like time stamp, type and by what user  
+Expected: All details are shown on the page
+Actual: yes, all content type and details are shown correctly  
+Result: PASSED!
+
+Test 15
+Feature: Reply Order
+Action: Checking a thread
+Expected: All replies should be in order by date
+Actual: All oldest replies are first with the newest being last
+Result: PASSED!
+
+Test 16 
+Feature: Reply username profile link 
+Action: Clicking the username link
+Expected: It takes you to their profile
+Actual: The username link sends the user to that users profile
+Result: PASSED!
+
+Test 17
+Feature: profile thread listing
+Action: the profile is visited
+Expected: We see all thread listed correctly and in order
+Actual: All their threads are in order and shown on their page.
+Result: PASSED!
+
+Test 18
+Feature: Profile Reply Listing
+Action: Visiting a profile 
+Expected: All their replies should be in order being in between threads and replies
+Actual: All contents are in order and correct via timestamp's
+Result: PASSED!
+
+Test 19
+Feature: Profile chronological order
+Action: Visiting a users profile
+Expected: All contents are in order and correct in order via timestamp 
+Actual: All their contents are in order
+Result: PASSED!
+
+Test 20
+Feature: Missing thread
+Action: We put a thread id that's non-existent 
+Expected: We get an error saying no such thread exist 
+Actual: The page tells us that the thread id doesn't exist
+Result: PASSED!
+
+Test 21
+Feature: Missing User
+Action: Putting a non-existent user id 
+Expected: The page tells us that the user doesn't exist
+Actual: No user of the id exist when typed
+Result: PASSED!
+
+Test 22
+Feature: Authorship from session
+Action: We try to modify the id to act as a existing user
+Expected: the middleware and authentication stops us
+Actual: We are stopped and go back to the login
+Result: PASSED!
+
+Test 23
+Feature: Password hash stored instead of plaintext
+Action: A passed word is sent to be hashed 
+Expected: The normal password is tossed and the hashed one is stored
+Actual: The database keeps the hashed password instead of the plain text password
+Result: PASSED!

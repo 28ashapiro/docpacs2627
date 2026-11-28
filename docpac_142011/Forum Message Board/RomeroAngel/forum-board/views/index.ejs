@@ -10,4 +10,15 @@
 
     <marquee direction="right" scrollamount="50">Test</marquee>
 
-    <%- include('partials/footer') %>
+
+    <% threads.forEach((thread)=> { %>
+        <a href="/thread/<%= thread.thread_id %>">
+            <%= thread.title %>
+        </a>
+        <a href="/user/<%= thread.user_id %>">
+            <%= thread.username %>
+        </a>
+        <%= thread.created_at %>
+            <% }); %>
+
+                <%- include('partials/footer') %>

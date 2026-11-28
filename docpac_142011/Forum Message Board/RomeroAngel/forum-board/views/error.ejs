@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+    <h1>
+        <%= title %>
+    </h1>
+
+    <p>
+        <%= message %>
+    </p>
+    <% if (process.env.NODE_ENV==='development' ) { %>
+        <p>Debug: <%= error %>
+        </p>
+        <% } %>
+            <p>Get Outta Here And Go Back To Other Pages With These Links!
+            </p>
+            <a href="/">Home Page Link</a>
+
+            <%- include('partials/footer') %>

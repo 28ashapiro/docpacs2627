@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+    <form method="POST" action="/threads">
+
+        <p>Write A Thread Title:
+            <input type="text" name="title">
+        </p>
+        <p>
+            Talk About Your Intrest Here!:
+            <br>
+            <textarea name="body">
+        </textarea>
+        </p>
+        <br>
+        <button type="submit" class="threadmaker">Submit! :D</button>
+    </form>
+
+    <%- include('partials/footer') %>
