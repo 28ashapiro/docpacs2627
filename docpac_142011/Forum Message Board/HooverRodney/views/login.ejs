@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+    <h1>Login Page</h1>
+    <form class="accountForm" id="loginForm" action="/login" method="POST">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" placeholder="Enter username here..." minlength="3" maxlength="20" required>
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" placeholder="Enter password here..." minlength="8" maxlength="64" required>
+        <button type="submit">Submit User Registration Form</button>
+        <button type="reset">Reset Form</button>
+        <p>Don't an account? <a href="/register">Create one!</a></p>
+        <% if (error) { %>
+            <p class="error">
+                <%= error %>
+            </p>
+            <% } %>
+    </form>
+<%- include('partials/footer') %>

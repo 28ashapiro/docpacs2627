@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        nav {
+            display: flex;
+            justify-content: center;
+        }
+        nav a {
+            margin: 0em 1.5em;
+            text-align: center;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+        }
+
+        span {
+            padding: 0em 0.5em 0em 0em;
+        }
+
+        #createThread {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #createThread * {
+            margin: 1em;
+        }
+
+        #createThread button {
+            padding: 1em;
+            max-width: 75%;
+        }
+
+        #createThread input, #createThread textarea {
+            min-width: 75%;
+        }
+
+        .thread, .reply {
+            border: 0.2em solid black;
+            padding: 0em 0.4em;
+            margin: 0.2em;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <% if(currentUser) { %>
+            <a href="/threads/new">Create Thread</a>
+            
+            <div>
+                <span>Welcome, <%= currentUser.username %></span>
+                <form action="/logout" method="POST" style="display: inline;">
+                    <button type="submit">Logout</button>
+                </form>
+            </div>
+            
+        <% } else { %>
+            <a href="/register">Create Account</a>
+            <a href="/login">Log in</a>
+        <% } %>
+    </nav>

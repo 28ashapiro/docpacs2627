@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<h1><%= code + ' ' + error %></h1>
+<p><%= message %></p>
+<% if (link) { %>
+    <a href=<%=link%>><%=linkText%></a>
+<% } %>
+<a href="/">Return to homepage</a>
+<%- include('partials/footer') %>
