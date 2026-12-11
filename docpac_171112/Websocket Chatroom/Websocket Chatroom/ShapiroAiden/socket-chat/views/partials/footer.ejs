@@ -1,0 +1,16 @@
+</main>
+
+<footer>
+
+    <% if (currentUser) { %>
+        <p>Logged in as: <%= currentUser.username %></p>
+
+        <form action="/logout" method="POST">
+            <button type="submit">Log Out</button>
+        </form>
+    <% } %>
+
+</footer>
+
+</body>
+</html>

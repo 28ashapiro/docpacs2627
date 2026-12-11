@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<h2>Chat Room</h2>
+
+<p>Welcome, <strong><%= username %></strong>!</p>
+
+<p id="connectionStatus">Connecting...</p>
+
+<div>
+    <label for="roomSelect">Choose a room:</label>
+
+    <select id="roomSelect">
+        <option value="general">General</option>
+        <option value="games">Games</option>
+        <option value="help">Help</option>
+    </select>
+
+    <button id="joinRoomButton" type="button">
+        Join / Switch Room
+    </button>
+</div>
+
+<p id="currentRoom">No room selected</p>
+
+<h3>Online Users</h3>
+<ul id="userList"></ul>
+<h3>Messages</h3>
+<div id="messages"></div>
+<br>
+<form id="messageForm">
+    <input type="text" id="messageInput" placeholder="Write a message..." autocomplete="off" maxlength="500">
+    <button type="submit" id="sendButton" disabled>
+        Send
+    </button>
+</form>
+
+<p id="chatError" class="error-message"></p>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/chat.js"></script>
+
+<%- include('partials/footer') %>

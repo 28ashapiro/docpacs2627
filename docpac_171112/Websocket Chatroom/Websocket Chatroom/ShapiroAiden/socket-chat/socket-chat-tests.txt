@@ -1,0 +1,210 @@
+RESULTS
+Test 1
+Feature: Registration
+Action: Submitted a new account.
+Expected: The server returned a redirect to /chat and issued an authenticated session cookie.
+Actual: The server returned a redirect to /chat and issued an authenticated session cookie.
+Result: PASS
+
+Test 2
+Feature: Duplicate registration
+Action: Submitted an existing username.
+Expected: The registration page rejected the duplicate username.
+Actual: The registration page rejected the duplicate username.
+Result: PASS
+
+Test 3
+Feature: Login
+Action: Logged in with valid credentials.
+Expected: The server redirected to /chat and issued a session cookie.
+Actual: The server redirected to /chat and issued a session cookie.
+Result: PASS
+
+Test 4
+Feature: Invalid login
+Action: Submitted an incorrect password.
+Expected: The login page rejected the credentials.
+Actual: The login page rejected the credentials.
+Result: PASS
+
+Test 5
+Feature: Logout
+Action: Submitted the logout form.
+Expected: The server destroyed the session and redirected to /.
+Actual: The server destroyed the session and redirected to /.
+Result: PASS
+
+Test 6
+Feature: Protected chat route
+Action: Requested /chat without an authenticated session.
+Expected: The server redirected the request to /login.
+Actual: The server redirected the request to /login.
+Result: PASS
+
+Test 7
+Feature: Authenticated socket
+Action: Opened a Socket.IO connection with an authenticated session cookie.
+Expected: The server accepted the connection and associated the session username with the socket.
+Actual: The server accepted the connection and associated the session username with the socket.
+Result: PASS
+
+Test 8
+Feature: Unauthenticated socket
+Action: Attempted a Socket.IO connection without a session cookie.
+Expected: The server rejected the connection with Unauthorized.
+Actual: The server rejected the connection with Unauthorized.
+Result: PASS
+
+Test 9
+Feature: Connection event
+Action: Opened an authenticated Socket.IO connection.
+Expected: The Socket.IO handshake completed successfully.
+Actual: The Socket.IO handshake completed successfully.
+Result: PASS
+
+Test 10
+Feature: Disconnect event
+Action: Inspected the browser client disconnect handler and its form-state update.
+Expected: The client sets the status to Disconnected and calls updateMessageForm(), which disables sending. This was source-checked, not visually tested in a browser.
+Actual: The client sets the status to Disconnected and calls updateMessageForm(), which disables sending. This was source-checked, not visually tested in a browser.
+Result: PASS
+
+Test 11
+Feature: Join general
+Action: Requested the general room.
+Expected: The server confirmed roomJoined for general.
+Actual: The server confirmed roomJoined for general.
+Result: PASS
+
+Test 12
+Feature: Join games
+Action: Requested the games room.
+Expected: The server confirmed roomJoined for games.
+Actual: The server confirmed roomJoined for games.
+Result: PASS
+
+Test 13
+Feature: Join help
+Action: Requested the help room.
+Expected: The server confirmed roomJoined for help.
+Actual: The server confirmed roomJoined for help.
+Result: PASS
+
+Test 14
+Feature: Invalid room
+Action: Requested an unapproved room name.
+Expected: The server emitted Invalid room and did not change the active room.
+Actual: The server emitted Invalid room and did not change the active room.
+Result: PASS
+
+Test 15
+Feature: Switch rooms
+Action: Switched an authenticated socket from one room to another.
+Expected: The server confirmed the new room without opening a new socket.
+Actual: The server confirmed the new room without opening a new socket.
+Result: PASS
+
+Test 16
+Feature: Leave old room
+Action: Switched from general to games while another client observed general.
+Expected: The old room received an updated user list without the switching user.
+Actual: The old room received an updated user list without the switching user.
+Result: PASS
+
+Test 17
+Feature: Join new room
+Action: Switched from general to games.
+Expected: The server confirmed membership in the new room and updated its user list.
+Actual: The server confirmed membership in the new room and updated its user list.
+Result: PASS
+
+Test 18
+Feature: Message in general
+Action: Sent a message while both clients were in general.
+Expected: The other general-room client received the message with the authenticated username.
+Actual: The other general-room client received the message with the authenticated username.
+Result: PASS
+
+Test 19
+Feature: Message in games
+Action: Sent a message while both clients were in games.
+Expected: The other games-room client received the message with the authenticated username.
+Actual: The other games-room client received the message with the authenticated username.
+Result: PASS
+
+Test 20
+Feature: Message in help
+Action: Sent a message while both clients were in help.
+Expected: The other help-room client received the message with the authenticated username.
+Actual: The other help-room client received the message with the authenticated username.
+Result: PASS
+
+Test 21
+Feature: Blank message
+Action: Sent a whitespace-only message.
+Expected: No message was broadcast.
+Actual: No message was broadcast.
+Result: PASS
+
+Test 22
+Feature: Over-length message
+Action: Sent a message containing 501 characters.
+Expected: No message was broadcast.
+Actual: No message was broadcast.
+Result: PASS
+
+Test 23
+Feature: Message before joining
+Action: Sent a message before joining a room.
+Expected: The server emitted an error requiring the socket to join a room first.
+Actual: The server emitted an error requiring the socket to join a room first.
+Result: PASS
+
+Test 24
+Feature: Room-isolated messages
+Action: Placed one client in general and another in games, then sent a general message.
+Expected: The general client received it; the games client did not.
+Actual: The general client received it; the games client did not.
+Result: PASS
+
+Test 25
+Feature: Room-specific user list
+Action: Placed alpha in general and beta in games.
+Expected: The general-room list contained alpha and did not contain beta.
+Actual: The general-room list contained alpha and did not contain beta.
+Result: PASS
+
+Test 26
+Feature: User removed after switching
+Action: Switched beta from general to games.
+Expected: The old general-room list no longer contained beta.
+Actual: The old general-room list no longer contained beta.
+Result: PASS
+
+Test 27
+Feature: User removed after disconnecting
+Action: Disconnected beta while alpha remained in general.
+Expected: Alpha received an updated list without beta.
+Actual: Alpha received an updated list without beta.
+Result: PASS
+
+Test 28
+Feature: Two tabs using the same account
+Action: Connected two sockets as alpha, then disconnected one.
+Expected: The remaining socket stayed represented in the room user list. Tracking by socket ID preserved the remaining tab.
+Actual: The remaining socket stayed represented in the room user list. Tracking by socket ID preserved the remaining tab.
+Result: PASS
+
+Test 29
+Feature: HTML-like message text
+Action: Checked the client message renderer.
+Expected: The renderer assigns received message text through textContent rather than innerHTML. This was source-checked, not visually tested in a browser.
+Actual: The renderer assigns received message text through textContent rather than innerHTML. This was source-checked, not visually tested in a browser.
+Result: PASS
+
+Test 30
+Feature: Server restart and reconnect
+Action: Restarted the server, logged in again, and reopened the chat.
+Expected: The user can reconnect and join a chatroom.
+Actual: The user reconnected and successfully joined the selected chatroom.
+Result: PASS

@@ -1,0 +1,36 @@
+body {
+  max-width: 650px;
+  margin: 24px auto;
+  padding: 0 16px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+#userList,
+#messages {
+  border: 1px solid #ccc;
+  padding: 10px;
+  min-height: 40px;
+}
+
+#messages {
+  border: 1px solid #ccc;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+#messages small {
+  margin-left: 8px;
+}
+
+#userList {
+  list-style: none;
+  padding-left: 0;
+}
+
+input,
+select,
+button {
+  font-family: inherit;
+  padding: 4px 8px;
+}

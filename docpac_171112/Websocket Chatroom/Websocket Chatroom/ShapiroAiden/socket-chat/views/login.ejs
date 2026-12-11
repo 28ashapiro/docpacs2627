@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<h2>Log In</h2>
+
+<% if (message) { %>
+    <p class="error-message"><%= message %></p>
+<% } %>
+
+<form action="/login" method="POST">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required>
+    <br>
+    <br>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+    <br>
+    <br>
+    <button type="submit">Log In</button>
+
+</form>
+
+<p>Don't have an account? <a href="/register">Register</a>.</p>
+
+<%- include('partials/footer') %>
